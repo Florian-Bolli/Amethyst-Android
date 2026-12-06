@@ -115,7 +115,7 @@ public class CallbackBridge {
         // from key events. The old code also passed a char where a GLFW keycode is expected,
         // so text boxes never received anything. Commit it as IME text instead.
         if (Character.isISOControl(keychar)) return;
-        org.libsdl.app.SDLInputConnection.nativeCommitText(String.valueOf(keychar), 1);
+        SDLActivity.commitText(String.valueOf(keychar));
     }
 
     public static void sendKeyPress(int keyCode, int modifiers, boolean status) {

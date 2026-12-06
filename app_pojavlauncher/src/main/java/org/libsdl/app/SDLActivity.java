@@ -70,6 +70,11 @@ import java.util.Locale;
     SDL Activity
 */
 public class SDLActivity extends Activity implements View.OnSystemUiVisibilityChangeListener {
+    /** Amethyst: lets the launcher's on-screen keyboard send text to SDL3 games. */
+    public static void commitText(String text) {
+        SDLInputConnection.nativeCommitText(text, 1);
+    }
+
     private static final String TAG = "SDL";
     private static final int SDL_MAJOR_VERSION = 3;
     private static final int SDL_MINOR_VERSION = 4;
