@@ -111,8 +111,11 @@ public class CallbackBridge {
         nativeSendCharMods(keychar,modifiers);
         nativeSendChar(keychar);
         if (!MinecraftGLSurface.sdlEnabled) return;
-        SDLActivity.onNativeKeyDown(EfficientAndroidLWJGLKeycode.getAndroidKeycode(keychar));
-        SDLActivity.onNativeKeyUp(EfficientAndroidLWJGLKeycode.getAndroidKeycode(keychar));
+        // SDL3 games (Minecraft 26.3+) read typed text only from SDL_EVENT_TEXT_INPUT, not
+        // from key events. The old code also passed a char where a GLFW keycode is expected,
+        // so text boxes never received anything. Commit it as IME text instead.
+        if (Character.isISOControl(keychar)) return;
+        org.libsdl.app.SDLInputConnection.nativeCommitText(String.valueOf(keychar), 1);
     }
 
     public static void sendKeyPress(int keyCode, int modifiers, boolean status) {
