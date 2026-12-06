@@ -128,6 +128,12 @@ void *custom_dlsym(void *handle, const char *symbol) {
             dlsym_func_t,
             handle,
             symbol);
+    if (symbol != NULL && strcmp(symbol, "vkGetInstanceProcAddr") == 0) {
+        // Same wrapper for SDL and LWJGL so Minecraft's pointer check still passes
+        result = vulkan_hook_wrap_gipa(result);
+        BYTEHOOK_POP_STACK();
+        return result;
+    }
     LibraryRedirect *redirect = get_redirect_by_handle(handle);
     if ((redirect != NULL) && strcmp(symbol, "JNI_OnLoad") == 0) {
         if (strstr(redirect->library_name, "libSDL3")) {
